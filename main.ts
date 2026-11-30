@@ -1,10 +1,10 @@
 // BTC scalp race bot: slow-trend core + volatility-adaptive dip/rip scalps.
 //
 // Strategy (all decisions from the bars the harness has sent, nothing else):
-//   - Core: SMA(15) vs SMA(60) of closes. When the fast average sits more than
-//     35 bps above the slow one the bot wants to be fully long; more than 35 bps
+//   - Core: SMA(10) vs SMA(45) of closes. When the fast average sits more than
+//     38 bps above the slow one the bot wants to be fully long; more than 38 bps
 //     below, flat. Between the bands it holds its last target. It moves toward
-//     the target in $120 slices, one slice per bar, so a full flip takes ~8 bars.
+//     the target in $300 slices, one slice per bar, so a full flip takes ~3-4 bars.
 //     The wide band and the slow averages keep it out of 1-minute noise and let
 //     it ride the multi-hour moves that actually pay the ~12-15 bps round trip.
 //   - Tactical: every bar it also looks at the 5-minute return. A sharp dip
@@ -18,16 +18,16 @@
 //   - Deterministic: pure function of the bars seen; no clock, no randomness,
 //     no network, no files. The same bars give the same orders, run after run.
 //
-// Dev-window grade (local, kit harness): net PnL +$6.28, 152 trades,
-// max drawdown 1.07% (see README).
+// Dev-window grade (local, kit harness): net PnL +$7.11, 146 trades,
+// max drawdown 0.99% (see README).
 
 import { BPS, runBars, type BarsState, type BuyInput, type SellInput } from './vendor/makefun-bars.ts';
 
 const SYMBOL = 'CBBTC';
-const FAST_BARS = 15;
-const SLOW_BARS = 60;
-const BAND_BPS = 35;
-const CORE_SLICE_USDC = 120;
+const FAST_BARS = 10;
+const SLOW_BARS = 45;
+const BAND_BPS = 38;
+const CORE_SLICE_USDC = 300;
 const TAC_SLICE_USDC = 100;
 const MAX_SLIPPAGE_BPS = 100;
 const MICRO = 1_000_000;
@@ -83,7 +83,7 @@ await runBars({
     const orders: (BuyInput | SellInput)[] = [];
     let side: 'buy' | 'sell' | null = null;
 
-    // Core: one $120 slice toward the trend target.
+    // Core: one $300 slice toward the trend target.
     if (targetUsd > valUsd + 1) {
       const amt = Math.min(
         CORE_SLICE_USDC * MICRO,

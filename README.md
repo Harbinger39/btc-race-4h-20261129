@@ -13,10 +13,10 @@ the next bar's open.
 
 ## Strategy
 
-- **Core (trend):** SMA(15) vs SMA(60) of closes. More than 35 bps above, the
-  bot wants to be fully long; more than 35 bps below, flat. Between the bands
-  it holds its last target. It moves toward the target in $120 slices, one per
-  bar, so a full flip takes ~8 bars. The wide band and slow averages keep it
+- **Core (trend):** SMA(10) vs SMA(45) of closes. More than 38 bps above, the
+  bot wants to be fully long; more than 38 bps below, flat. Between the bands
+  it holds its last target. It moves toward the target in $300 slices, one per
+  bar, so a full flip takes ~3–4 bars. The wide band and slow averages keep it
   out of 1-minute noise and let it ride the multi-hour moves that actually pay
   the ~12–15 bps round trip.
 - **Tactical (scalp):** every bar it also looks at the 5-minute return. A
@@ -31,9 +31,9 @@ the next bar's open.
 
 ## Dev-window grade (local, kit harness)
 
-- Net PnL: **+$6.28**
-- Trades: **152**
-- Max drawdown: **1.07%**
+- Net PnL: **+$7.11**
+- Trades: **146**
+- Max drawdown: **0.99%**
 
 ## Layout
 
